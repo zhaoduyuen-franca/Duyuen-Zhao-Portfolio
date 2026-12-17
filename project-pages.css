@@ -1,0 +1,4 @@
+.project-breadcrumb { padding-top: 48px; }
+.project-breadcrumb a { color: #527a4d; text-decoration: none; font-size: .9rem; font-weight: 700; }
+.project-breadcrumb a:hover { text-decoration: underline; }
+.project-breadcrumb + .project { border-top: 0; padding-top: 35px; }

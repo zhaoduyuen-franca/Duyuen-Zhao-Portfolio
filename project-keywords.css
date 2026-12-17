@@ -1,0 +1,27 @@
+.project-keywords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  padding: 64px 0 76px;
+  color: #536850;
+  font-size: 0.94rem;
+}
+
+.project-keywords span {
+  border-top: 1px solid #aabca5;
+  padding: 11px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-keywords span:nth-last-child(-n + 2) {
+  border-bottom: 1px solid #aabca5;
+}
+
+@media (max-width: 520px) {
+  .project-keywords {
+    column-gap: 16px;
+    font-size: 0.85rem;
+    padding: 48px 0 56px;
+  }
+}

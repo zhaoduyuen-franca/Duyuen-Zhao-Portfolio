@@ -1,0 +1,62 @@
+.hero-actions {
+  display: flex;
+  align-items: center;
+}
+
+.hero-art {
+  height: 400px;
+}
+
+.hero-art .orbit.one {
+  width: 360px;
+  height: 360px;
+}
+
+.hero-art .orbit.two {
+  width: 280px;
+  height: 280px;
+}
+
+.geometry {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  fill: none;
+  stroke: #9cbe94;
+  stroke-width: 0.9;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero-art .art-card {
+  transform: translateY(-38px) rotate(-5deg);
+}
+
+.hero-art .art-badge {
+  right: 8%;
+  bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .hero-actions .hero-secondary {
+    display: block;
+    margin: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-art {
+    height: 320px;
+  }
+
+  .hero-art .art-badge {
+    right: 2%;
+    bottom: -35px;
+  }
+}

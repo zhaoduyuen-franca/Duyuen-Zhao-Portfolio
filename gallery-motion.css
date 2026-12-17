@@ -1,0 +1,71 @@
+.gallery figure {
+  position: relative;
+  min-width: 0;
+}
+
+.gallery figure button {
+  position: relative;
+  border-radius: 12px;
+  isolation: isolate;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+  box-shadow: 0 4px 0 #b6cfad, 0 8px 0 #d5e6c9, 0 11px 18px rgba(36, 69, 35, .09);
+}
+
+.gallery figure button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(35, 76, 38, .2);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 7px rgba(30,64,29,.08);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gallery figure button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), rgba(255,255,241,.35), transparent 46%),
+    radial-gradient(circle at var(--shade-x, 50%) var(--shade-y, 50%), rgba(19,50,24,.24), transparent 54%);
+  opacity: var(--corner-glow, 0);
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gallery figure img {
+  transition: filter 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery figure button:hover {
+    cursor: url("assets/clover-cursor.svg") 16 16, pointer;
+    transform: perspective(900px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 5px 0 #a7c69e, 0 10px 0 #d0e3c4, 0 18px 28px rgba(36, 69, 35, .2);
+  }
+  .gallery figure button:hover img { filter: brightness(1.04) contrast(1.02); }
+}
+
+.gallery figure button:focus-visible {
+  outline: 3px solid #66a35b;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery figure.gallery-waiting {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .gallery figure.gallery-ready {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 560ms ease var(--gallery-delay, 0ms), transform 560ms ease var(--gallery-delay, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery figure button, .gallery figure img { transition: none; }
+  .gallery figure button:hover { transform: none; }
+}
