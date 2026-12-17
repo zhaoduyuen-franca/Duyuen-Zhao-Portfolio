@@ -16,14 +16,17 @@
 
 const copyEmailButton = document.querySelector('.copy-email');
 if (copyEmailButton) {
+  let copyMessageTimer;
   copyEmailButton.addEventListener('click', async () => {
     const status = document.getElementById('copy-email-status');
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText('zhaoduyuen@gmail.com');
-      status.textContent = 'Email copied: zhaoduyuen@gmail.com';
+      status.textContent = 'Email copied';
     } catch (_) {
       status.textContent = 'Could not copy automatically. Please copy: zhaoduyuen@gmail.com';
     }
+    clearTimeout(copyMessageTimer);
+    copyMessageTimer = setTimeout(() => { status.textContent = ''; }, 4000);
   });
 }
