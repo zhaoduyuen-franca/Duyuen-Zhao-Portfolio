@@ -1,0 +1,9 @@
+.overview-item { display: flex; flex-direction: column; align-items: center; }
+.overview-item .overview-link { margin-top: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-reveal-pending { opacity: 0; transform: translateY(20px); }
+  .work-reveal-ready { transition: opacity 650ms ease, transform 650ms ease; }
+}
+
+.work-reveal-pending:focus, .work-reveal-pending:focus-within { opacity: 1; transform: none; }
+

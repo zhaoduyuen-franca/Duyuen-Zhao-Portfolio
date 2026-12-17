@@ -2,3 +2,11 @@
 .project-breadcrumb a { color: #527a4d; text-decoration: none; font-size: .9rem; font-weight: 700; }
 .project-breadcrumb a:hover { text-decoration: underline; }
 .project-breadcrumb + .project { border-top: 0; padding-top: 35px; }
+
+/* Consistent project details */
+.project > h2, .project-layout > div:first-child > h2 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.15; }
+#essay .project-layout { grid-template-columns: 1fr; }
+.project-facts { display: grid; grid-template-columns: 1fr; background: #eef6eb; border-radius: 14px; padding: 24px 28px; margin: 32px 0; }
+.project-facts span { display: block; color: #527a4d; font-size: .72rem; letter-spacing: .1em; font-weight: 750; }
+.project-facts strong { font-size: .95rem; }
+.project-facts > div + div::before { content: ""; display: block; width: 64px; max-width: 100%; border-top: 2px dashed #82a47c; margin: 17px 0; }
